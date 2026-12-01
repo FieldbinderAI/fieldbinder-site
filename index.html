@@ -415,6 +415,29 @@
   @media(max-width:680px){.menu-btn{align-items:center;justify-content:center;min-width:44px;min-height:44px}}
   /* SITE-AUDIT-1 D2.5: tighter hero at phone width so the primary CTA and the store badges sit in the first viewport */
   @media(max-width:680px){.hero{padding:40px 0 64px}.hero-sub{font-size:16px;margin-bottom:20px}.hero-cta{margin-bottom:14px}.store-row{margin:-4px 0 20px}}
+  /* SITE-TRIAL-CONV-1: the 14-day Pro trial offer (hero, mid band, plan cards, closing), the trial CTA labels and the desktop QR handoff */
+  .hero-offer{max-width:540px;margin:-14px 0 26px}
+  .hero-offer p{color:var(--text-2);font-size:15.5px}
+  .hero-offer .hero-offer-title{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(18px,1.7vw,21px);color:var(--text);letter-spacing:-.01em;margin-bottom:6px}
+  .hero-offer .offer-note{font-size:14px;margin-top:6px}
+  .btn .lbl-short{display:none}
+  .mobile-menu .mm-trial{color:var(--blue-bright);font-weight:600}
+  .trial-band{padding:72px 0;text-align:center;border-bottom:1px solid var(--line)}
+  .trial-band .inner{max-width:720px;margin:0 auto}
+  .trial-band h2{font-size:clamp(26px,3.4vw,38px);margin:0 0 16px}
+  .trial-band p{color:var(--text-2);font-size:16.5px;margin-bottom:14px}
+  .trial-band .offer{color:var(--text);font-weight:600;margin-bottom:26px}
+  .plan-trial-hl{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;color:var(--green);margin:-2px 0 4px}
+  .plan-trial-sub{font-size:13px;color:var(--text-2);margin-bottom:14px}
+  .plan-note{font-size:13px;color:var(--text-2);margin:-12px 0 20px}
+  .final .offer-note{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--text-2);letter-spacing:.02em;margin:16px 0 28px}
+  .get-app{display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap}
+  .qr-block{display:flex;align-items:center;gap:14px;text-align:left;max-width:300px}
+  .qr-block img{display:block;width:112px;height:112px;border-radius:8px;flex:none}
+  .qr-block p{font-size:14px;color:var(--text-2);margin:0}
+  @media(max-width:767px){.qr-block{display:none}}
+  @media(max-width:440px){.nav-cta .nav-trial{display:none}}
+  @media(max-width:400px){.btn .lbl-long{display:none}.btn .lbl-short{display:inline}}
   @media(prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
     .reveal{opacity:1;transform:none}
@@ -577,6 +600,38 @@
             "@type": "Answer",
             "text": "In your private project workspace on secure cloud infrastructure. Only you and the teammates you invite can see a project. You can delete your account and its data from within the app."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the FieldBinder AI Pro trial really free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Every new account gets 14 days of Pro with no credit card. The 14 days start when you create and confirm your account, and there is nothing to cancel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What can I do during the Pro trial?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Explore FieldBinder AI's Pro features, including AI-drafted daily reports, punch lists, RFI lists, executive summaries, voice-note cleanup, and branded PDF exports."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you offer a permanent free plan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The Free plan covers 2 active projects with photos, text notes and project organization. AI reports and branded PDF export are not included."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens after my 14-day trial?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your account moves to the Free plan automatically. You are not charged and there is nothing to cancel. You keep every project, capture and report. On Free, your 2 newest projects stay editable and the rest become read-only — nothing is deleted. New AI reports and branded PDFs need Pro ($29/month); Basic ($9.99/month) keeps unlimited capture with copy-text export. Pick a plan any time in the app under Settings → Subscription."
+          }
         }
       ]
     }
@@ -604,7 +659,7 @@
       </div>
       <div class="nav-cta">
         <a href="login.html" class="nav-login">Log in</a>
-        <a href="#download" class="btn btn-primary">Download now</a>
+        <a href="#download" class="btn btn-primary nav-trial" data-trial="header">Start free trial</a>
         <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
@@ -619,6 +674,7 @@
     <a href="/security">Security</a>
     <a href="/resources/">Resources</a>
     <a href="/login" class="mm-login">Log in</a>
+    <a href="#download" class="mm-trial" data-trial="header">Start free trial</a>
   </div>
 </header>
 
@@ -631,9 +687,14 @@
         <span class="eyebrow">Field documentation → reports</span>
         <h1>Capture the field.<br><span class="accent">Generate the report.</span></h1>
         <p class="hero-sub">Built for project managers, engineering consultants, and owners' reps who walk the site. FieldBinder AI captures photos, videos, notes, and voice memos directly into each project — then turns them into daily reports, punch lists, RFI lists, and executive summaries. Stop losing project details in your camera roll.</p>
+        <div class="hero-offer">
+          <p class="hero-offer-title">Try FieldBinder AI Pro free for 14 days</p>
+          <p>Experience AI-generated draft reports, voice-note cleanup, project documentation, and branded PDF exports.</p>
+          <p class="offer-note">No credit card required. Free plan available.</p>
+        </div>
         <div class="hero-cta">
-          <a href="#download" class="btn btn-primary">
-            Download now
+          <a href="#download" class="btn btn-primary" data-trial="hero">
+            <span class="lbl-long">Start my free 14-day Pro trial</span><span class="lbl-short">Start free 14-day trial</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
           <a href="#how" class="btn btn-ghost">See how it works</a>
@@ -809,6 +870,18 @@
   </div>
 </section>
 
+<!-- ============ TRIAL BAND (SITE-TRIAL-CONV-1) ============ -->
+<section class="trial-band" id="try">
+  <div class="wrap">
+    <div class="inner">
+      <h2>See what your next site visit could become.</h2>
+      <p>Capture field photos, voice notes, project observations, and follow-ups. Let FieldBinder AI organize your information and draft professional reports for you to review and edit.</p>
+      <p class="offer">Get 14 days of Pro access. No credit card required.</p>
+      <a href="#download" class="btn btn-primary" data-trial="mid">Try FieldBinder AI free</a>
+    </div>
+  </div>
+</section>
+
 <!-- ============ CAPTURE ============ -->
 <section class="section" id="capture">
   <div class="wrap">
@@ -949,10 +1022,12 @@
         <div class="plan-name">Free</div>
         <div class="plan-price"><span class="amt">$0</span><span class="per">/ forever</span></div>
         <div class="plan-desc">Try the capture workflow on a couple of real jobs.</div>
+        <p class="plan-note">The plan every account moves to after the 14 days, unless you pick another. No AI reports or branded PDFs.</p>
         <ul class="plan-feats">
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>2 active projects</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Photos & text notes</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Basic project organization</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Tags, filters & project feed</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Offline capture & sync</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>1 GB storage</li>
         </ul>
         <a href="#download" class="btn btn-ghost" data-plan="free">Start free</a>
@@ -962,15 +1037,18 @@
         <div class="plan-badge">MOST POPULAR</div>
         <div class="plan-name">Pro</div>
         <div class="plan-price"><span class="amt">$29</span><span class="per">/ month</span></div>
+        <p class="plan-trial-hl">Try Pro free for 14 days</p>
+        <p class="plan-trial-sub">Try FieldBinder AI's Pro reporting features for 14 days. No credit card required.</p>
         <div class="plan-desc">The full AI reporting engine for working professionals.</div>
         <ul class="plan-feats">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Everything in Basic</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>AI daily reports, punch lists, RFIs & summaries</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Voice-to-note & AI photo descriptions</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Everything in Basic, plus:</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>AI daily reports, punch lists, RFIs & executive summaries</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Voice-to-clean-note</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>AI photo descriptions</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Branded PDF export with your logo</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>100 GB storage</li>
         </ul>
-        <a href="#download" class="btn btn-primary" data-plan="pro">Download now</a>
+        <a href="#download" class="btn btn-primary" data-plan="pro" data-trial="pricing">Start free Pro trial</a>
       </div>
 
       <div class="plan">
@@ -980,8 +1058,9 @@
         <ul class="plan-feats">
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Unlimited projects</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Photos, notes & short videos</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Tags, filters & project feed</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Basic exports</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Voice notes & file uploads</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Copy & email-ready report text</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>25 GB storage</li>
         </ul>
         <a href="#download" class="btn btn-ghost" data-plan="basic">Start with Basic</a>
       </div>
@@ -1057,6 +1136,22 @@
         <summary>Where is my data stored and who can see it?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
         <div class="ans">In your private project workspace on secure cloud infrastructure. Only you and the teammates you invite can see a project. You can delete your account and its data from within the app.</div>
       </details>
+      <details class="faq">
+        <summary>Is the FieldBinder AI Pro trial really free?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <div class="ans">Yes. Every new account gets 14 days of Pro with no credit card. The 14 days start when you create and confirm your account, and there is nothing to cancel.</div>
+      </details>
+      <details class="faq">
+        <summary>What can I do during the Pro trial?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <div class="ans">Explore FieldBinder AI's Pro features, including AI-drafted daily reports, punch lists, RFI lists, executive summaries, voice-note cleanup, and branded PDF exports.</div>
+      </details>
+      <details class="faq">
+        <summary>Do you offer a permanent free plan?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <div class="ans">Yes. The Free plan covers 2 active projects with photos, text notes and project organization. AI reports and branded PDF export are not included.</div>
+      </details>
+      <details class="faq">
+        <summary>What happens after my 14-day trial?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <div class="ans">Your account moves to the Free plan automatically. You are not charged and there is nothing to cancel. You keep every project, capture and report. On Free, your 2 newest projects stay editable and the rest become read-only — nothing is deleted. New AI reports and branded PDFs need Pro ($29/month); Basic ($9.99/month) keeps unlimited capture with copy-text export. Pick a plan any time in the app under Settings → Subscription.</div>
+      </details>
     </div>
   </div>
 </section>
@@ -1069,10 +1164,18 @@
     <div class="final-inner reveal">
       <span class="eyebrow" style="justify-content:center">Download now</span>
       <h2>Capture the field.<br><span class="accent">Generate the report.</span></h2>
-      <p>Now available on iPhone and Android.</p>
-      <div class="store-badges store-badges-center">
-        <a href="https://apps.apple.com/us/app/fieldbinder-ai/id6792522520" class="store-badge" data-store="ios" target="_blank" rel="noopener" aria-label="Download on the App Store"><img src="assets/badges/app-store-badge.svg" width="120" height="40" alt="Download on the App Store" style="height:44px;width:auto;display:block"></a>
-        <a href="https://play.google.com/store/apps/details?id=ai.fieldbinder.app" class="store-badge" data-store="android" target="_blank" rel="noopener" aria-label="Get it on Google Play"><img src="assets/badges/google-play-badge.png" width="646" height="250" alt="Get it on Google Play" style="height:66px;width:auto;display:block"></a>
+      <p>Spend less time organizing field documentation and more time managing your projects.</p>
+      <a href="#download" class="btn btn-primary" data-trial="final">Start your free 14-day Pro trial</a>
+      <p class="offer-note">No credit card required. Available on iPhone and Android.</p>
+      <div class="get-app">
+        <div class="store-badges store-badges-center">
+          <a href="https://apps.apple.com/us/app/fieldbinder-ai/id6792522520" class="store-badge" data-store="ios" target="_blank" rel="noopener" aria-label="Download on the App Store"><img src="assets/badges/app-store-badge.svg" width="120" height="40" alt="Download on the App Store" style="height:44px;width:auto;display:block"></a>
+          <a href="https://play.google.com/store/apps/details?id=ai.fieldbinder.app" class="store-badge" data-store="android" target="_blank" rel="noopener" aria-label="Get it on Google Play"><img src="assets/badges/google-play-badge.png" width="646" height="250" alt="Get it on Google Play" style="height:66px;width:auto;display:block"></a>
+        </div>
+        <div class="qr-block">
+          <img src="assets/qr-get.svg" width="112" height="112" alt="QR code for fieldbinder.ai/get, which opens FieldBinder AI in the App Store or Google Play">
+          <p>On a computer? Scan to get the app on your phone.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -1152,8 +1255,28 @@
   document.querySelectorAll('a[data-store="ios"]').forEach(function (a) { a.href = APP_STORE_URL; });
 </script>
 <script>
+  /* SITE-TRIAL-CONV-1: one handler for every trial CTA (a[data-trial="<placement>"], href="#download").
+     iPhone / iPad -> the App Store URL the badges use; Android -> the Google Play URL the badges use; anything else keeps
+     #download (the badges + QR). Without JavaScript the plain #download link stands. The store href is set at load, so the
+     WEB-ANALYTICS-1 snippet's click listener records cta_store_ios / cta_store_android for it exactly as for a badge.
+     On click: one cta_trial_<placement> through the snippet (fb-trial event) and, when gtag is on the page, the same name
+     to GA4. window.__fbTrial guards against a second binding, so one click never sends the same event twice. */
+  (function(){
+    if(window.__fbTrial)return;window.__fbTrial=1;
+    var IOS='https://apps.apple.com/us/app/fieldbinder-ai/id6792522520',AND='https://play.google.com/store/apps/details?id=ai.fieldbinder.app';
+    var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),dest=ios?IOS:/Android/i.test(ua)?AND:null;
+    if(dest)document.querySelectorAll('a[data-trial]').forEach(function(a){a.href=dest;a.target='_blank';a.rel='noopener';});
+    document.addEventListener('click',function(e){
+      var a=e.target&&e.target.closest?e.target.closest('a[data-trial]'):null;if(!a)return;
+      var name='cta_trial_'+a.getAttribute('data-trial');
+      document.dispatchEvent(new CustomEvent('fb-trial',{detail:name}));
+      if(typeof gtag==='function')gtag('event',name);
+    });
+  })();
+</script>
+<script>
 /* WEB-ANALYTICS-1 first-party cookieless beacon */
-!function(){try{var n=navigator,w=window,d=document,L=location,A=d.addEventListener.bind(d);if(n.doNotTrack=="1"||w.doNotTrack=="1"||n.msDoNotTrack=="1"||n.globalPrivacyControl)return;var U="https://lrvvdmkzgrtkhihmozsz.supabase.co/functions/v1/track",s=null,r=null,C=/[\x00-\x1f\x7f-\x9f\u2028\u2029]/g;try{s=sessionStorage.getItem("fb_sid");if(!/^[0-9a-f-]{36}$/i.test(s)){s=crypto.randomUUID?crypto.randomUUID():null;if(s)sessionStorage.setItem("fb_sid",s)}}catch(e){s=null}try{if(d.referrer){r=new URL(d.referrer).hostname.toLowerCase();if(r===L.hostname||!/^[a-z0-9.-]{1,200}$/.test(r))r=null}}catch(e){r=null}var q=new URLSearchParams(L.search),u=k=>(k=q.get(k))&&k.replace(C,"").slice(0,100).replace(/[\ud800-\udbff]$/,"")||null;function t(v){var b=JSON.stringify({event:v,path:L.pathname.slice(0,300),referrer_host:r,utm_source:u("utm_source"),utm_medium:u("utm_medium"),utm_campaign:u("utm_campaign"),session_id:s});w.fetch&&fetch(U,{method:"POST",body:b,keepalive:!0,credentials:"omit"}).catch(()=>{})}t("pageview");if(/^\/pricing(\.html)?\/?$/.test(L.pathname))t("pricing_view");var c=e=>{if(e.type=="auxclick"&&e.button!=1)return;var x=e.target,a=x&&x.closest&&x.closest("a[href]"),h=(a&&a.hostname)+"";h=="apps.apple.com"?t("cta_store_ios"):h=="play.google.com"?t("cta_store_android"):h=="app.fieldbinder.ai"&&t("cta_portal_signup")};A("click",c,!0);A("auxclick",c,!0);A("fb-contact-sent",()=>t("contact_submit"))}catch(e){}}();
+!function(){try{var n=navigator,w=window,d=document,L=location,A=d.addEventListener.bind(d);if(n.doNotTrack=="1"||w.doNotTrack=="1"||n.msDoNotTrack=="1"||n.globalPrivacyControl)return;var U="https://lrvvdmkzgrtkhihmozsz.supabase.co/functions/v1/track",s=null,r=null,C=/[\x00-\x1f\x7f-\x9f\u2028\u2029]/g;try{s=sessionStorage.getItem("fb_sid");if(!/^[0-9a-f-]{36}$/i.test(s)){s=crypto.randomUUID?crypto.randomUUID():null;if(s)sessionStorage.setItem("fb_sid",s)}}catch(e){s=null}try{if(d.referrer){r=new URL(d.referrer).hostname.toLowerCase();if(r===L.hostname||!/^[a-z0-9.-]{1,200}$/.test(r))r=null}}catch(e){r=null}var q=new URLSearchParams(L.search),u=k=>(k=q.get(k))&&k.replace(C,"").slice(0,100).replace(/[\ud800-\udbff]$/,"")||null;function t(v){var b=JSON.stringify({event:v,path:L.pathname.slice(0,300),referrer_host:r,utm_source:u("utm_source"),utm_medium:u("utm_medium"),utm_campaign:u("utm_campaign"),session_id:s});w.fetch&&fetch(U,{method:"POST",body:b,keepalive:!0,credentials:"omit"}).catch(()=>{})}t("pageview");if(/^\/pricing(\.html)?\/?$/.test(L.pathname))t("pricing_view");var c=e=>{if(e.type=="auxclick"&&e.button!=1)return;var x=e.target,a=x&&x.closest&&x.closest("a[href]"),h=(a&&a.hostname)+"";h=="apps.apple.com"?t("cta_store_ios"):h=="play.google.com"?t("cta_store_android"):h=="app.fieldbinder.ai"&&t("cta_portal_signup")};A("click",c,!0);A("auxclick",c,!0);A("fb-contact-sent",()=>t("contact_submit"));A("fb-trial",e=>/^cta_trial_[a-z]{3,7}$/.test(e.detail)&&t(e.detail))}catch(e){}}();
 </script>
 <script>
   /* SEO-2A: GA4 key events — no PII in any parameter */

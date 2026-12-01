@@ -12,6 +12,8 @@
 /terms.html /terms 301!
 /thank-you.html /thank-you 301!
 /use-cases.html /use-cases 301!
+# SITE-TRIAL-CONV-1: the QR target page (noindex, not in the sitemap)
+/get.html /get 301!
 # SEO-2A: persona pages (use-cases/<slug>.html) and the resources hub follow the same .html -> clean-URL pattern
 /use-cases/project-managers.html /use-cases/project-managers 301!
 /use-cases/engineering-consultants.html /use-cases/engineering-consultants 301!
