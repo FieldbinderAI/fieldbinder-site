@@ -8,8 +8,10 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const MAX_BYTES = 1536;
-const EXPECTED_PAGES = 24;
+const MAX_BYTES = 1600; // SITE-TRIAL-CONV-1: was 1536; +62 bytes for the fb-trial listener (cta_trial_*)
+const EXPECTED_PAGES = 25; // SITE-TRIAL-CONV-1: + get.html (the QR target)
+// Pages with no Google tag and so no SEO-2A GA4 block: the snippet only has to sit before </body>.
+const NO_GA_PAGES = ['get.html'];
 const ENDPOINT = 'https://lrvvdmkzgrtkhihmozsz.supabase.co';
 let failures = 0;
 
@@ -50,11 +52,18 @@ for (const f of pages) {
   const at = s.indexOf(snippet);
   const seo = s.indexOf('/* SEO-2A: GA4 key events');
   const body = s.indexOf('</body>');
-  const ok = occ === 1 && at < seo && seo >= 0 && at < body && body >= 0;
+  const noGa = NO_GA_PAGES.includes(rel);
+  const ok = occ === 1 && at < body && body >= 0 && (noGa ? seo === -1 : at < seo && seo >= 0);
   check(ok, `${rel}: snippet x${occ}, before SEO-2A and </body>`);
 }
 
 check(snippet.includes('fb-contact-sent'), 'snippet listens for fb-contact-sent');
+check(snippet.includes('"fb-trial"'), 'snippet listens for fb-trial (SITE-TRIAL-CONV-1)');
+
+// SITE-TRIAL-CONV-1: /get is noindex and absent from the sitemap
+const getPage = read(path.join(root, 'get.html'));
+check(getPage.includes('<meta name="robots" content="noindex, nofollow">'), 'get.html carries robots noindex');
+check(!read(path.join(root, 'sitemap.xml')).includes('fieldbinder.ai/get'), 'sitemap.xml does not list /get');
 const contact = read(path.join(root, 'contact.html'));
 check(count(contact, "dispatchEvent(new CustomEvent('fb-contact-sent'))") === 1, 'contact.html dispatches fb-contact-sent exactly once');
 
