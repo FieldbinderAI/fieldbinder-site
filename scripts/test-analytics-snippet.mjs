@@ -222,3 +222,41 @@ test('no exception escapes when the environment is hostile', () => {
   const bad = run({ win: { URLSearchParams: function () { throw new Error('boom'); } } });
   assert.equal(bad.thrown, null);
 });
+
+// SITE-TRIAL-CONV-1: the trial CTA handler dispatches fb-trial with detail cta_trial_<placement>; the snippet sends that name once.
+test('cta_trial_* fires once per fb-trial event, with the page path and utm of the page', () => {
+  const r = run({ pathname: '/pricing', search: '?utm_source=li&utm_medium=social&utm_campaign=trial' });
+  const before = r.fetches.length;
+  r.document.dispatchEvent({ type: 'fb-trial', detail: 'cta_trial_pricing' });
+  assert.equal(r.fetches.length, before + 1);
+  const o = JSON.parse(r.fetches[r.fetches.length - 1].body);
+  assert.equal(o.event, 'cta_trial_pricing');
+  assert.equal(o.path, '/pricing');
+  assert.equal(o.utm_source, 'li');
+  assert.equal(o.utm_campaign, 'trial');
+  assert.equal(o.session_id, UUID);
+});
+
+test('every placement name the site uses passes the snippet filter', () => {
+  for (const p of ['header', 'hero', 'mid', 'pricing', 'final']) {
+    const r = run();
+    r.document.dispatchEvent({ type: 'fb-trial', detail: 'cta_trial_' + p });
+    assert.deepEqual(events(r), ['pageview', 'cta_trial_' + p]);
+  }
+});
+
+test('fb-trial with a foreign or missing name sends nothing', () => {
+  for (const d of [undefined, null, '', 'pageview', 'cta_store_ios', 'cta_trial_', 'cta_trial_HERO', 'cta_trial_x', 'cta_trial_toolongname', 'cta_trial_hero ', 'xcta_trial_hero']) {
+    const r = run();
+    r.document.dispatchEvent({ type: 'fb-trial', detail: d });
+    assert.deepEqual(events(r), ['pageview'], String(d));
+  }
+});
+
+test('fb-trial sends nothing under Do Not Track or GPC', () => {
+  const a = run({ nav: { doNotTrack: '1' } });
+  assert.equal(a.listeners['fb-trial'], undefined);
+  const b = run({ nav: { globalPrivacyControl: true } });
+  assert.equal(b.listeners['fb-trial'], undefined);
+  assert.equal(a.fetches.length + b.fetches.length, 0);
+});

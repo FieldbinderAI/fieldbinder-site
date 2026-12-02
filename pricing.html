@@ -106,7 +106,6 @@
   .plan-price .amt{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:44px;color:var(--text);line-height:1}
   .plan-price .per{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--text-3)}
   .plan-desc{color:var(--text-2);font-size:13.5px;margin-bottom:22px;min-height:40px}
-  .plan-trial{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--green);margin:-2px 0 12px}
   .team-plan{max-width:600px;margin:28px auto 0;border:1px solid var(--line);border-radius:16px;padding:26px 28px;background:var(--bg-elev);text-align:center}
   .team-plan .plan-price{justify-content:center}
   .team-plan .plan-desc{min-height:0;margin-bottom:14px}
@@ -213,6 +212,19 @@
   }
   /* SITE-AUDIT-1 D2.5: 44px tap target for the hamburger (was 37px: 8px padding + 20px icon) */
   @media(max-width:680px){.menu-btn{align-items:center;justify-content:center;min-width:44px;min-height:44px}}
+  /* SITE-TRIAL-CONV-1: Pro / Free trial lines, the trial CTAs and the desktop QR handoff (same rules as the homepage) */
+  .plan-trial-hl{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;color:var(--green);margin:-2px 0 4px}
+  .plan-trial-sub{font-size:13px;color:var(--text-2);margin-bottom:14px}
+  .plan-note{font-size:13px;color:var(--text-2);margin:-12px 0 20px}
+  .plan-trial-limit{font-size:12.5px;color:var(--text-2);margin:12px 0 0;text-align:center}
+  .mobile-menu .mm-trial{color:var(--blue-bright);font-weight:600}
+  .get-app{display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;margin-bottom:22px}
+  .get-app .store-badges{margin-bottom:0}
+  .qr-block{display:flex;align-items:center;gap:14px;text-align:left;max-width:300px}
+  .qr-block img{display:block;width:112px;height:112px;border-radius:8px;flex:none}
+  .qr-block p{font-size:14px;color:var(--text-2);margin:0}
+  @media(max-width:767px){.qr-block{display:none}}
+  @media(max-width:440px){.nav-cta .nav-trial{display:none}}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 <script type="application/ld+json">
@@ -362,7 +374,7 @@
           "name": "What does Pro add?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "AI daily reports, punch lists, RFI lists and executive summaries, branded PDF export and voice-to-note, for $29 per month. Every new account starts with 14 days of Pro included."
+            "text": "AI daily reports, punch lists, RFI lists and executive summaries, branded PDF export and voice-to-note, for $29 per month. Every new account starts with 14 days of Pro included. Trial accounts have lower AI and transcription limits than paid Pro."
           }
         },
         {
@@ -370,7 +382,7 @@
           "name": "Can I change plans or cancel anytime?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Upgrade, downgrade, or cancel whenever you want — no contracts and no cancellation fees. If you downgrade, your projects and captures stay intact; the features specific to the higher plan simply turn off until you upgrade again."
+            "text": "Yes. Upgrade, downgrade, or cancel whenever you want — no contracts and no cancellation fees. If you downgrade, your projects and captures stay intact; the features specific to the higher plan simply turn off until you upgrade again. On Free, your 2 newest projects stay editable and the rest become read-only — nothing is deleted."
           }
         },
         {
@@ -391,10 +403,10 @@
         },
         {
           "@type": "Question",
-          "name": "How does the 14-day Pro period work?",
+          "name": "How does the 14-day Pro trial work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Every new account gets Pro for 14 days, automatically — there is no card to enter and nothing to cancel. When the 14 days end you keep every project, capture and report; new AI reports and branded PDFs then need a Pro subscription at $29/month, or Basic at $9.99/month for capture and copy-text export. Pick a plan in the app under Settings → Subscription whenever you like."
+            "text": "Every new account gets 14 days of Pro with no credit card. The 14 days start when you create and confirm your account. Trial accounts have lower AI and transcription limits than paid Pro. When they end, your account moves to the Free plan automatically. You are not charged and there is nothing to cancel. You keep every project, capture and report. On Free, your 2 newest projects stay editable and the rest become read-only — nothing is deleted. New AI reports and branded PDFs need Pro ($29/month); Basic ($9.99/month) keeps unlimited capture with copy-text export. Pick a plan any time in the app under Settings → Subscription."
           }
         },
         {
@@ -455,7 +467,7 @@
       </div>
       <div class="nav-cta">
         <a href="login.html" class="nav-login">Log in</a>
-        <a href="#download" class="btn btn-primary">Download now</a>
+        <a href="#download" class="btn btn-primary nav-trial" data-trial="header">Start free trial</a>
         <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
       </div>
     </nav>
@@ -468,6 +480,7 @@
     <a href="/security">Security</a>
     <a href="/resources/">Resources</a>
     <a href="/login" class="mm-login">Log in</a>
+    <a href="#download" class="mm-trial" data-trial="header">Start free trial</a>
   </div>
 </header>
 
@@ -491,6 +504,7 @@
         <div class="plan-name">Free</div>
         <div class="plan-price"><span class="amt">$0</span><span class="per">/ forever</span></div>
         <div class="plan-desc">Try the capture workflow on a couple of real jobs.</div>
+        <p class="plan-note">The plan every account moves to after the 14 days, unless you pick another. No AI reports or branded PDFs.</p>
         <ul class="plan-feats">
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>2 active projects</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Photos & text notes</li>
@@ -505,8 +519,9 @@
         <div class="plan-badge">MOST POPULAR</div>
         <div class="plan-name">Pro</div>
         <div class="plan-price"><span class="amt">$29</span><span class="per">/ month</span></div>
-        <div class="plan-trial">Every new account starts with 14 days of Pro — no card required. Then $29/month if you subscribe.</div>
-        <div class="plan-desc">The full AI reporting engine for working professionals.</div>
+        <p class="plan-trial-hl">Try Pro free for 14 days</p>
+        <p class="plan-trial-sub">Try FieldBinder AI's Pro reporting features for 14 days. No credit card required.</p>
+        <div class="plan-desc">The AI reporting engine for working professionals.</div>
         <ul class="plan-feats">
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Everything in Basic, plus:</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>AI daily reports, punch lists, RFIs & executive summaries</li>
@@ -515,7 +530,8 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Branded PDF export with your logo</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>100 GB storage</li>
         </ul>
-        <a href="#download" class="btn btn-primary" data-plan="pro">Download now</a>
+        <a href="#download" class="btn btn-primary" data-plan="pro" data-trial="pricing">Start free Pro trial</a>
+        <p class="plan-trial-limit">Trial accounts have lower AI and transcription limits than paid Pro.</p>
       </div>
 
       <div class="plan">
@@ -634,11 +650,11 @@
       </details>
       <details class="faq">
         <summary>What does Pro add?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
-        <div class="ans">AI daily reports, punch lists, RFI lists and executive summaries, branded PDF export and voice-to-note, for $29 per month. Every new account starts with 14 days of Pro included.</div>
+        <div class="ans">AI daily reports, punch lists, RFI lists and executive summaries, branded PDF export and voice-to-note, for $29 per month. Every new account starts with 14 days of Pro included. Trial accounts have lower AI and transcription limits than paid Pro.</div>
       </details>
       <details class="faq">
         <summary>Can I change plans or cancel anytime?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
-        <div class="ans">Yes. Upgrade, downgrade, or cancel whenever you want — no contracts and no cancellation fees. If you downgrade, your projects and captures stay intact; the features specific to the higher plan simply turn off until you upgrade again.</div>
+        <div class="ans">Yes. Upgrade, downgrade, or cancel whenever you want — no contracts and no cancellation fees. If you downgrade, your projects and captures stay intact; the features specific to the higher plan simply turn off until you upgrade again. On Free, your 2 newest projects stay editable and the rest become read-only — nothing is deleted.</div>
       </details>
       <details class="faq">
         <summary>How does billing work?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
@@ -649,8 +665,8 @@
         <div class="ans">Refunds are handled by the App Store or Google Play under their policies.</div>
       </details>
       <details class="faq">
-        <summary>How does the 14-day Pro period work?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
-        <div class="ans">Every new account gets Pro for 14 days, automatically — there is no card to enter and nothing to cancel. When the 14 days end you keep every project, capture and report; new AI reports and branded PDFs then need a Pro subscription at $29/month, or Basic at $9.99/month for capture and copy-text export. Pick a plan in the app under Settings → Subscription whenever you like.</div>
+        <summary>How does the 14-day Pro trial work?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <div class="ans">Every new account gets 14 days of Pro with no credit card. The 14 days start when you create and confirm your account. Trial accounts have lower AI and transcription limits than paid Pro. When they end, your account moves to the Free plan automatically. You are not charged and there is nothing to cancel. You keep every project, capture and report. On Free, your 2 newest projects stay editable and the rest become read-only — nothing is deleted. New AI reports and branded PDFs need Pro ($29/month); Basic ($9.99/month) keeps unlimited capture with copy-text export. Pick a plan any time in the app under Settings → Subscription.</div>
       </details>
       <details class="faq">
         <summary>What counts against my storage?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
@@ -680,9 +696,15 @@
       <span class="eyebrow" style="justify-content:center">Get started</span>
       <h2>Capture the field.<br><span class="accent">Generate the report.</span></h2>
       <p>Now available on iPhone and Android.</p>
-      <div class="store-badges">
-        <a href="https://apps.apple.com/us/app/fieldbinder-ai/id6792522520" class="store-badge" data-store="ios" target="_blank" rel="noopener" aria-label="Download on the App Store"><img src="assets/badges/app-store-badge.svg" width="120" height="40" alt="Download on the App Store" style="height:44px;width:auto;display:block"></a>
-        <a href="https://play.google.com/store/apps/details?id=ai.fieldbinder.app" class="store-badge" data-store="android" target="_blank" rel="noopener" aria-label="Get it on Google Play"><img src="assets/badges/google-play-badge.png" width="646" height="250" alt="Get it on Google Play" style="height:66px;width:auto;display:block"></a>
+      <div class="get-app">
+        <div class="store-badges">
+          <a href="https://apps.apple.com/us/app/fieldbinder-ai/id6792522520" class="store-badge" data-store="ios" target="_blank" rel="noopener" aria-label="Download on the App Store"><img src="assets/badges/app-store-badge.svg" width="120" height="40" alt="Download on the App Store" style="height:44px;width:auto;display:block"></a>
+          <a href="https://play.google.com/store/apps/details?id=ai.fieldbinder.app" class="store-badge" data-store="android" target="_blank" rel="noopener" aria-label="Get it on Google Play"><img src="assets/badges/google-play-badge.png" width="646" height="250" alt="Get it on Google Play" style="height:66px;width:auto;display:block"></a>
+        </div>
+        <div class="qr-block">
+          <img src="assets/qr-get.svg" width="112" height="112" alt="QR code for fieldbinder.ai/get, which opens FieldBinder AI in the App Store or Google Play">
+          <p>On a computer? Scan to get the app on your phone.</p>
+        </div>
       </div>
       <div class="btn-row">
         <a href="index.html" class="btn btn-ghost">Back to home</a>
@@ -762,8 +784,28 @@
   document.querySelectorAll('a[data-store="ios"]').forEach(function (a) { a.href = APP_STORE_URL; });
 </script>
 <script>
+  /* SITE-TRIAL-CONV-1: one handler for every trial CTA (a[data-trial="<placement>"], href="#download").
+     iPhone / iPad -> the App Store URL the badges use; Android -> the Google Play URL the badges use; anything else keeps
+     #download (the badges + QR). Without JavaScript the plain #download link stands. The store href is set at load, so the
+     WEB-ANALYTICS-1 snippet's click listener records cta_store_ios / cta_store_android for it exactly as for a badge.
+     On click: one cta_trial_<placement> through the snippet (fb-trial event) and, when gtag is on the page, the same name
+     to GA4. window.__fbTrial guards against a second binding, so one click never sends the same event twice. */
+  (function(){
+    if(window.__fbTrial)return;window.__fbTrial=1;
+    var IOS='https://apps.apple.com/us/app/fieldbinder-ai/id6792522520',AND='https://play.google.com/store/apps/details?id=ai.fieldbinder.app';
+    var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),dest=ios?IOS:/Android/i.test(ua)?AND:null;
+    if(dest)document.querySelectorAll('a[data-trial]').forEach(function(a){a.href=dest;a.target='_blank';a.rel='noopener';});
+    document.addEventListener('click',function(e){
+      var a=e.target&&e.target.closest?e.target.closest('a[data-trial]'):null;if(!a)return;
+      var name='cta_trial_'+a.getAttribute('data-trial');
+      document.dispatchEvent(new CustomEvent('fb-trial',{detail:name}));
+      if(typeof gtag==='function')gtag('event',name);
+    });
+  })();
+</script>
+<script>
 /* WEB-ANALYTICS-1 first-party cookieless beacon */
-!function(){try{var n=navigator,w=window,d=document,L=location,A=d.addEventListener.bind(d);if(n.doNotTrack=="1"||w.doNotTrack=="1"||n.msDoNotTrack=="1"||n.globalPrivacyControl)return;var U="https://lrvvdmkzgrtkhihmozsz.supabase.co/functions/v1/track",s=null,r=null,C=/[\x00-\x1f\x7f-\x9f\u2028\u2029]/g;try{s=sessionStorage.getItem("fb_sid");if(!/^[0-9a-f-]{36}$/i.test(s)){s=crypto.randomUUID?crypto.randomUUID():null;if(s)sessionStorage.setItem("fb_sid",s)}}catch(e){s=null}try{if(d.referrer){r=new URL(d.referrer).hostname.toLowerCase();if(r===L.hostname||!/^[a-z0-9.-]{1,200}$/.test(r))r=null}}catch(e){r=null}var q=new URLSearchParams(L.search),u=k=>(k=q.get(k))&&k.replace(C,"").slice(0,100).replace(/[\ud800-\udbff]$/,"")||null;function t(v){var b=JSON.stringify({event:v,path:L.pathname.slice(0,300),referrer_host:r,utm_source:u("utm_source"),utm_medium:u("utm_medium"),utm_campaign:u("utm_campaign"),session_id:s});w.fetch&&fetch(U,{method:"POST",body:b,keepalive:!0,credentials:"omit"}).catch(()=>{})}t("pageview");if(/^\/pricing(\.html)?\/?$/.test(L.pathname))t("pricing_view");var c=e=>{if(e.type=="auxclick"&&e.button!=1)return;var x=e.target,a=x&&x.closest&&x.closest("a[href]"),h=(a&&a.hostname)+"";h=="apps.apple.com"?t("cta_store_ios"):h=="play.google.com"?t("cta_store_android"):h=="app.fieldbinder.ai"&&t("cta_portal_signup")};A("click",c,!0);A("auxclick",c,!0);A("fb-contact-sent",()=>t("contact_submit"))}catch(e){}}();
+!function(){try{var n=navigator,w=window,d=document,L=location,A=d.addEventListener.bind(d);if(n.doNotTrack=="1"||w.doNotTrack=="1"||n.msDoNotTrack=="1"||n.globalPrivacyControl)return;var U="https://lrvvdmkzgrtkhihmozsz.supabase.co/functions/v1/track",s=null,r=null,C=/[\x00-\x1f\x7f-\x9f\u2028\u2029]/g;try{s=sessionStorage.getItem("fb_sid");if(!/^[0-9a-f-]{36}$/i.test(s)){s=crypto.randomUUID?crypto.randomUUID():null;if(s)sessionStorage.setItem("fb_sid",s)}}catch(e){s=null}try{if(d.referrer){r=new URL(d.referrer).hostname.toLowerCase();if(r===L.hostname||!/^[a-z0-9.-]{1,200}$/.test(r))r=null}}catch(e){r=null}var q=new URLSearchParams(L.search),u=k=>(k=q.get(k))&&k.replace(C,"").slice(0,100).replace(/[\ud800-\udbff]$/,"")||null;function t(v){var b=JSON.stringify({event:v,path:L.pathname.slice(0,300),referrer_host:r,utm_source:u("utm_source"),utm_medium:u("utm_medium"),utm_campaign:u("utm_campaign"),session_id:s});w.fetch&&fetch(U,{method:"POST",body:b,keepalive:!0,credentials:"omit"}).catch(()=>{})}t("pageview");if(/^\/pricing(\.html)?\/?$/.test(L.pathname))t("pricing_view");var c=e=>{if(e.type=="auxclick"&&e.button!=1)return;var x=e.target,a=x&&x.closest&&x.closest("a[href]"),h=(a&&a.hostname)+"";h=="apps.apple.com"?t("cta_store_ios"):h=="play.google.com"?t("cta_store_android"):h=="app.fieldbinder.ai"&&t("cta_portal_signup")};A("click",c,!0);A("auxclick",c,!0);A("fb-contact-sent",()=>t("contact_submit"));A("fb-trial",e=>/^cta_trial_[a-z]{3,7}$/.test(e.detail)&&t(e.detail))}catch(e){}}();
 </script>
 <script>
   /* SEO-2A: GA4 key events — no PII in any parameter */
