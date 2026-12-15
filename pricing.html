@@ -223,6 +223,12 @@
   .qr-block{display:flex;align-items:center;gap:14px;text-align:left;max-width:300px}
   .qr-block img{display:block;width:112px;height:112px;border-radius:8px;flex:none}
   .qr-block p{font-size:14px;color:var(--text-2);margin:0}
+  /* SITE-TRIAL-CONV-1b: a desktop trial click while the QR is already on screen highlights it instead of a no-op scroll */
+  .qr-block .qr-hint{color:var(--blue-bright);font-weight:600;margin-top:6px}
+  .qr-block .qr-hint:empty{display:none}
+  .qr-block.qr-nudge img{outline:3px solid var(--blue-bright);outline-offset:4px;animation:qrNudge .5s ease-in-out 4 alternate}
+  @keyframes qrNudge{from{transform:scale(1)}to{transform:scale(1.06)}}
+  @media(prefers-reduced-motion:reduce){.qr-block.qr-nudge img{animation:none}}
   @media(max-width:767px){.qr-block{display:none}}
   @media(max-width:440px){.nav-cta .nav-trial{display:none}}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
@@ -703,7 +709,7 @@
         </div>
         <div class="qr-block">
           <img src="assets/qr-get.svg" width="112" height="112" alt="QR code for fieldbinder.ai/get, which opens FieldBinder AI in the App Store or Google Play">
-          <p>On a computer? Scan to get the app on your phone.</p>
+          <div><p>On a computer? Scan to get the app on your phone.</p><p class="qr-hint" role="status" aria-live="polite"></p></div>
         </div>
       </div>
       <div class="btn-row">
@@ -789,7 +795,10 @@
      #download (the badges + QR). Without JavaScript the plain #download link stands. The store href is set at load, so the
      WEB-ANALYTICS-1 snippet's click listener records cta_store_ios / cta_store_android for it exactly as for a badge.
      On click: one cta_trial_<placement> through the snippet (fb-trial event) and, when gtag is on the page, the same name
-     to GA4. window.__fbTrial guards against a second binding, so one click never sends the same event twice. */
+     to GA4. window.__fbTrial guards against a second binding, so one click never sends the same event twice.
+     SITE-TRIAL-CONV-1b: on desktop, when the #download QR block is already fully on screen, the #download jump would
+     do nothing visible, so the click is cancelled and the QR is outlined for 2 s with a "Scan with your phone camera"
+     line (role=status). The tracking above runs first and is unchanged. Otherwise the #download scroll stands. */
   (function(){
     if(window.__fbTrial)return;window.__fbTrial=1;
     var IOS='https://apps.apple.com/us/app/fieldbinder-ai/id6792522520',AND='https://play.google.com/store/apps/details?id=ai.fieldbinder.app';
@@ -800,7 +809,19 @@
       var name='cta_trial_'+a.getAttribute('data-trial');
       document.dispatchEvent(new CustomEvent('fb-trial',{detail:name}));
       if(typeof gtag==='function')gtag('event',name);
+      if(!dest)nudge(e);
     });
+    var tm=0;
+    function nudge(e){
+      var q=document.querySelector?document.querySelector('#download .qr-block'):null;if(!q||!q.getClientRects().length)return;
+      var r=q.getBoundingClientRect(),h=window.innerHeight||document.documentElement.clientHeight;
+      if(r.top<0||r.bottom>h)return;
+      e.preventDefault();
+      var m=q.querySelector('.qr-hint');
+      if(m){m.textContent='';setTimeout(function(){m.textContent='Scan with your phone camera to start your trial.';},50);}
+      q.classList.remove('qr-nudge');void q.offsetWidth;q.classList.add('qr-nudge');
+      clearTimeout(tm);tm=setTimeout(function(){q.classList.remove('qr-nudge');},2000);
+    }
   })();
 </script>
 <script>
